@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>高梓铭 · 个人主页</title>
+    <style>
+        /* ===== 全局重置 & 基础 ===== */
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',sans-serif;background:#f6f9fc;color:#1e293b;line-height:1.6;padding:1rem 0.8rem;min-height:100vh;display:flex;flex-direction:column;align-items:center;transition:background .3s ease,color .3s ease}
+        body.dark{background:#0f1724;color:#e2e8f0}
+        body.dark .page{background:rgba(20,30,48,.85);backdrop-filter:blur(4px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+        body.dark h1,body.dark h2,body.dark .profile-header h1,body.dark .skill-label,body.dark .project-card .title{color:#f1f5f9}
+        body.dark .profile-header .univ{background:#2a3a4f;color:#d6e0ec}
+        body.dark .profile-bio{background:#1f2e40;color:#d6e0ec;border-left-color:#6b7f9c}
+        body.dark .contact-inline{background:#1f2e40;border-color:#33495f}
+        body.dark .contact-inline .contact-item .label{background:#2a3a4f;color:#b3c9dd}
+        body.dark .contact-inline .contact-item .value{color:#d6e0ec}
+        body.dark .achievement-item{background:#1f2e40;border-color:#33495f;color:#d6e0ec}
+        body.dark .achievement-item:hover{background:#2a3a4f;border-color:#4a637f}
+        /* 证书卡片深色 (包括占位) */
+        body.dark .cert-card{background:#1f2e40!important;border-color:#33495f!important}
+        body.dark .cert-card .cert-meta,body.dark .cert-card .cert-date{color:#b3c9dd!important}
+        /* 占位卡片专用 */
+        .cert-placeholder{background:#fafcfe;border-color:#d6dfe9;border-style:dashed}
+        .cert-placeholder .cert-title{color:#94a3b8}
+        .cert-placeholder .cert-meta{color:#b3c2d2}
+        .cert-placeholder .placeholder-img{background:#f1f5f9;color:#b3c2d2;border-radius:12px;display:flex;align-items:center;justify-content:center;width:100%;height:120px;margin-top:.4rem;font-size:.8rem}
+        body.dark .cert-placeholder{background:#16222f!important;border-color:#2d4057!important}
+        body.dark .cert-placeholder .cert-title{color:#6a809b!important}
+        body.dark .cert-placeholder .cert-meta{color:#5a738f!important}
+        body.dark .cert-placeholder .placeholder-img{background:#1f2e40;color:#5a738f}
+        /* 其他深色样式 */
+        body.dark .progress-track{background:#2a3a4f}
+        body.dark .skill-status{background:#1f2e40;color:#b3c9dd}
+        body.dark .project-card{background:#1a283b;border-color:#2d4057}
+        body.dark .project-card:hover{background:#1f2e40;border-color:#4a637f}
+        body.dark .project-card .desc,body.dark .project-card .meta{color:#b3c9dd}
+        body.dark .project-card .meta a{color:#8ab4e0}
+        body.dark .empty-card{background:#16222f;border-color:#2d4057;color:#6a809b}
+        body.dark h2{border-bottom-color:#2d4057;color:#e2e8f0}
+        body.dark .page>div:last-child{border-top-color:#2d4057;color:#5a738f}
+
+        /* ===== 页面容器 ===== */
+        .page{max-width:1000px;width:100%;background:rgba(255,255,255,.8);backdrop-filter:blur(2px);border-radius:32px;padding:1.5rem 1rem 2rem;box-shadow:0 12px 30px rgba(0,0,0,.03),0 4px 10px rgba(0,0,0,.02);transition:background .3s ease,box-shadow .3s ease;position:relative}
+
+        /* ===== 昼夜切换按钮 (触控友好) ===== */
+        .theme-toggle{position:absolute;top:1rem;right:1rem;background:#f1f5f9;border:1px solid #d6dfe9;border-radius:60px;padding:0.5rem 1rem;font-size:.9rem;font-weight:450;color:#1e293b;cursor:pointer;transition:all .2s ease;display:flex;align-items:center;gap:.4rem;box-shadow:0 2px 6px rgba(0,0,0,.02);user-select:none;min-height:44px;min-width:44px;touch-action:manipulation}
+        .theme-toggle:hover{background:#e2e8f0;border-color:#b9c7da;transform:scale(1.02)}
+        body.dark .theme-toggle{background:#1f2e40;border-color:#2d4057;color:#d6e0ec}
+        body.dark .theme-toggle:hover{background:#2a3a4f;border-color:#4a637f}
+        .theme-toggle .icon{font-size:1.1rem}
+
+        /* ===== 排版 ===== */
+        h2{font-size:1.4rem;margin-bottom:.8rem;border-bottom:2px solid #e9edf2;padding-bottom:.3rem;color:#0f172a;display:flex;align-items:center;gap:.5rem;transition:border-color .3s ease,color .3s ease}
+        .section{margin-bottom:2.2rem}
+
+        /* ===== 基础信息 ===== */
+        .profile-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:.2rem}
+        .profile-header h1{font-size:2rem;font-weight:550;color:#0f172a;letter-spacing:-.02em;transition:color .3s ease}
+        .profile-header .univ{font-size:1rem;background:#eef2f6;padding:.15rem 1rem;border-radius:40px;color:#1e293b;font-weight:450;transition:background .3s ease,color .3s ease}
+        .profile-bio{font-size:.95rem;color:#334155;background:#f1f5f9;padding:.5rem 1.2rem;border-radius:24px;margin-top:.2rem;display:inline-block;border-left:4px solid #94a3b8;transition:background .3s ease,color .3s ease,border-color .3s ease}
+
+        /* ===== 联系方式 (触控友好) ===== */
+        .contact-inline{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;background:#f1f6fc;padding:.6rem 1.2rem;border-radius:48px;margin-top:.4rem;border:1px solid #e2eaf2;width:100%;transition:background .3s ease,border-color .3s ease}
+        .contact-inline .contact-item{display:flex;align-items:center;gap:.3rem;font-size:.9rem;color:#1e293b;padding:2px 0}
+        .contact-inline .contact-item .label{font-weight:450;color:#475569;background:#e4ebf3;padding:0 .6rem;border-radius:30px;font-size:.7rem;transition:background .3s ease,color .3s ease}
+        .contact-inline .contact-item .value{font-family:'SF Mono',ui-monospace,'Menlo',monospace;letter-spacing:.2px;word-break:break-all;font-size:.85rem}
+
+        /* ===== 荣誉成就 ===== */
+        .achievement-grid{display:flex;flex-wrap:wrap;gap:.6rem 1rem;margin-top:.4rem}
+        .achievement-item{background:#fff;padding:.4rem 1.1rem;border-radius:40px;border:1px solid #e2e8f0;font-size:.92rem;transition:all .15s ease;color:#1e293b}
+        .achievement-item:hover{background:#f8fafc;border-color:#b9c7da;transform:translateY(-1px)}
+
+        /* ===== 证书图片卡片 ===== */
+        .cert-grid{display:flex;flex-wrap:wrap;gap:1rem;margin-top:.5rem}
+        .cert-card{background:#fff;border-radius:20px;padding:.8rem 1rem;border:1px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.01);flex:1 1 180px;min-width:150px;max-width:100%;transition:background .3s ease,border-color .3s ease}
+        .cert-card .cert-title{font-weight:550;color:#0f172a;font-size:.95rem;transition:color .3s ease}
+        .cert-card .cert-meta{font-size:.75rem;color:#64748b;margin-top:.1rem;transition:color .3s ease}
+        .cert-card .cert-date{font-size:.7rem;color:#94a3b8;margin-top:.15rem;transition:color .3s ease}
+        .cert-card img{width:100%;height:auto;border-radius:12px;display:block;margin-top:.4rem;background:#f1f5f9;aspect-ratio:auto;object-fit:contain}
+
+        /* ===== 技能进度条 ===== */
+        .skill-list{display:flex;flex-direction:column;gap:.9rem;margin-top:.4rem}
+        .skill-item{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .8rem}
+        .skill-label{width:80px;font-weight:460;color:#0f172a;display:flex;align-items:center;gap:.2rem;font-size:.95rem;transition:color .3s ease}
+        .skill-label small{font-weight:400;color:#64748b;font-size:.7rem;background:#eef2f6;padding:0 .5rem;border-radius:20px;transition:background .3s ease,color .3s ease}
+        body.dark .skill-label small{background:#2a3a4f;color:#b3c9dd}
+        .progress-track{flex:1;min-width:120px;height:12px;background:#e9edf2;border-radius:40px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.03);transition:background .3s ease}
+        .progress-fill{height:100%;width:0%;background:#6b7f9c;border-radius:40px;transition:width .4s ease,background .3s ease}
+        .skill-status{font-size:.8rem;color:#475569;min-width:64px;text-align:right;background:#f1f5f9;padding:.05rem .8rem;border-radius:30px;white-space:nowrap;transition:background .3s ease,color .3s ease}
+
+        /* ===== 成果卡片 ===== */
+        .project-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-top:.6rem}
+        .project-card{background:#fff;border-radius:24px;padding:1rem;border:1px solid #e7edf4;box-shadow:0 4px 8px rgba(0,0,0,.01);transition:all .15s ease;min-height:120px;display:flex;flex-direction:column}
+        .project-card:hover{border-color:#cbdae9;background:#fcfdff;transform:translateY(-2px)}
+        .project-card .title{font-weight:540;color:#0f172a;font-size:1rem;margin-bottom:.1rem;transition:color .3s ease}
+        .project-card .desc{font-size:.85rem;color:#475569;margin-top:.15rem;word-break:break-word;transition:color .3s ease}
+        .project-card .meta{font-size:.7rem;color:#94a3b8;margin-top:auto;padding-top:.4rem;border-top:1px solid #edf2f7;transition:color .3s ease,border-color .3s ease}
+        body.dark .project-card .meta{border-top-color:#2d4057}
+        .empty-card{background:#fafcfe;border:1px dashed #d6dfe9;color:#94a3b8;justify-content:center;align-items:center;text-align:center;font-size:.85rem;min-height:100px;border-radius:24px;display:flex;flex-direction:column;gap:.1rem;transition:background .3s ease,border-color .3s ease,color .3s ease}
+        .empty-card span{opacity:.7}
+
+        /* ===== 响应式 (移动优先) ===== */
+        @media (max-width:480px){
+            body{padding:.6rem .4rem}
+            .page{padding:1.2rem .8rem 1.6rem;border-radius:24px}
+            .profile-header h1{font-size:1.7rem}
+            .profile-header .univ{font-size:.9rem;padding:.1rem .8rem}
+            .profile-bio{font-size:.85rem;padding:.4rem 1rem}
+            .contact-inline{gap:.3rem .8rem;padding:.5rem .8rem;border-radius:32px}
+            .contact-inline .contact-item{font-size:.8rem}
+            .contact-inline .contact-item .value{font-size:.78rem}
+            .theme-toggle{top:.7rem;right:.7rem;padding:.4rem .7rem;font-size:.75rem;min-height:40px;min-width:40px}
+            .skill-label{width:70px;font-size:.85rem}
+            .progress-track{min-width:80px;height:10px}
+            .skill-status{font-size:.7rem;min-width:54px;padding:.05rem .6rem}
+            .project-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:.8rem}
+            .project-card{min-height:100px;padding:.8rem}
+            .cert-card{min-width:120px;padding:.6rem .8rem}
+            .cert-card img{border-radius:8px}
+            h2{font-size:1.2rem}
+            .cert-placeholder .placeholder-img{height:90px}
+        }
+        @media (max-width:380px){
+            .profile-header h1{font-size:1.4rem}
+            .contact-inline{flex-direction:column;align-items:flex-start;gap:.2rem}
+            .skill-item{flex-wrap:wrap}
+            .progress-track{flex-basis:100%}
+            .project-grid{grid-template-columns:1fr 1fr}
+        }
+        a,button,.theme-toggle,.contact-item,.achievement-item,.project-card{cursor:pointer;touch-action:manipulation}
+        a{color:#2d4b6e;text-decoration:none;font-weight:450}
+        body.dark a{color:#8ab4e0}
+        .comment-tag{opacity:.4;font-size:.65rem;margin-left:4px;font-weight:400}
+        .text-center{text-align:center}
+        .mt-1{margin-top:.5rem}
+    </style>
+</head>
+<body>
+
+    <div class="page">
+
+        <!-- ===== 昼夜切换 ===== -->
+        <button class="theme-toggle" id="themeToggle" aria-label="切换昼夜模式">
+            <span class="icon" id="themeIcon">☀️</span>
+            <span id="themeLabel">日间</span>
+        </button>
+
+        <!-- ============================================================ -->
+        <!-- 1. 基础信息 + 联系方式                                        -->
+        <!-- ============================================================ -->
+        <section class="section" style="margin-bottom:1.2rem;">
+            <div class="profile-header">
+                <h1>高梓铭</h1>
+                <span class="univ">江南大学自动化</span>
+            </div>
+            <div class="profile-bio">
+                来自江苏省宿迁市泗阳县 · 喜欢琢磨系统架构与智能交互，乐于将想法落地成实用工具。
+            </div>
+            <div class="contact-inline">
+                <span class="contact-item"><span class="label">📱 手机</span><span class="value">19826253566</span></span>
+                <span class="contact-item"><span class="label">💬 微信</span><span class="value">wxid_anqie7zwzvj722</span></span>
+                <span class="contact-item"><span class="label">🐧 QQ</span><span class="value">1514482521</span></span>
+                <span class="contact-item"><span class="label">✉️ 邮箱</span><span class="value">1514482521@qq.com</span></span>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 2. 荣誉与成就                                                 -->
+        <!-- ============================================================ -->
+        <section class="section">
+            <h2>🏆 荣誉与成就 <span class="comment-tag"><!-- 复制 .achievement-item --></span></h2>
+            <div class="achievement-grid">
+                <div class="achievement-item">🎯 江苏高考 635分</div>
+                <div class="achievement-item" style="border-style:dashed;color:#94a3b8;background:transparent;">+ 新增奖项</div>
+                <div class="achievement-item" style="border-style:dashed;color:#94a3b8;background:transparent;">+ 竞赛经历</div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 3. 证书展示 (图片) 使用懒加载                                 -->
+        <!-- ============================================================ -->
+        <section class="section">
+            <h2>📜 证书 <span class="comment-tag"><!-- 增删 .cert-card --></span></h2>
+            <div class="cert-grid">
+                <!-- 初级证书 -->
+                <div class="cert-card">
+                    <div class="cert-title">人工智能训练师 · 初级</div>
+                    <div class="cert-meta">达摩院 · 机器智能技术事业部</div>
+                    <div class="cert-date">📅 2026.08.14 — 2027.08.14</div>
+                    <img src="p1.jpg" alt="人工智能训练师初级证书" loading="lazy" decoding="async" width="400" height="280">
+                </div>
+                <!-- 高级证书 -->
+                <div class="cert-card">
+                    <div class="cert-title">人工智能训练师 · 高级</div>
+                    <div class="cert-meta">达摩院 · 机器智能技术事业部</div>
+                    <div class="cert-date">📅 2026.08.16 — 2027.08.16</div>
+                    <img src="p2.jpg" alt="人工智能训练师高级证书" loading="lazy" decoding="async" width="400" height="280">
+                </div>
+                <!-- 占位卡片 (颜色协调) -->
+                <div class="cert-card cert-placeholder">
+                    <div class="cert-title">+ 新增证书</div>
+                    <div class="cert-meta">预留位置</div>
+                    <div class="placeholder-img">📷 待添加</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 4. 编程语言技能                                               -->
+        <!-- ============================================================ -->
+        <section class="section">
+            <h2>🧩 编程语言 · 技能进度</h2>
+            <div class="skill-list">
+                <div class="skill-item">
+                    <span class="skill-label">C++ <small>入门</small></span>
+                    <div class="progress-track"><div class="progress-fill" style="width:25%;background:#6b7f9c;"></div></div>
+                    <span class="skill-status">📖 刚入门</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-label">Python <small>待学</small></span>
+                    <div class="progress-track"><div class="progress-fill" style="width:6%;background:#9aaec9;"></div></div>
+                    <span class="skill-status">⏳ 尚未开始</span>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-label">Java <small>待学</small></span>
+                    <div class="progress-track"><div class="progress-fill" style="width:5%;background:#9aaec9;"></div></div>
+                    <span class="skill-status">⏳ 尚未开始</span>
+                </div>
+                <!-- 预留扩展：复制 .skill-item 并修改 -->
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- 5. 个人成果 · 项目卡片                                        -->
+        <!-- ============================================================ -->
+        <section class="section">
+            <h2>📁 个人成果 · 项目</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="title">🎮 CS开箱模拟器</div>
+                    <div class="desc">开箱模拟 · 概率可视化</div>
+                    <div class="meta"><a href="https://cskaixiang.netlify.app" target="_blank" rel="noopener">🔗 cskaixiang.netlify.app</a></div>
+                </div>
+                <div class="empty-card"><span>📌 新项目待添加</span><span style="font-size:.65rem;">预留</span></div>
+                <div class="empty-card"><span>📌 编程作品</span><span style="font-size:.65rem;">可替换</span></div>
+                <div class="empty-card"><span>📌 实践成果</span><span style="font-size:.65rem;">持续扩充</span></div>
+                <div class="empty-card"><span>📌 竞赛项目</span><span style="font-size:.65rem;">即将到来</span></div>
+                <div class="empty-card"><span>📌 开源贡献</span><span style="font-size:.65rem;">未来</span></div>
+            </div>
+        </section>
+
+        <!-- ===== 底部 ===== -->
+        <div style="margin-top:.6rem;font-size:.75rem;color:#b3c2d2;text-align:center;border-top:1px solid #e9edf2;padding-top:1rem;letter-spacing:.3px;transition:color .3s ease,border-color .3s ease;">
+            <span>高梓铭 · 个人主页 · 持续更新</span>
+        </div>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 脚本：昼夜切换 (defer)                                        -->
+    <!-- ============================================================ -->
+    <script defer>
+        (function() {
+            const toggleBtn = document.getElementById('themeToggle');
+            const icon = document.getElementById('themeIcon');
+            const label = document.getElementById('themeLabel');
+
+            const stored = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            let isDark = false;
+            if (stored === 'dark') isDark = true;
+            else if (stored === 'light') isDark = false;
+            else isDark = prefersDark;
+
+            function applyTheme(dark) {
+                if (dark) {
+                    document.body.classList.add('dark');
+                    icon.textContent = '🌙';
+                    label.textContent = '夜间';
+                } else {
+                    document.body.classList.remove('dark');
+                    icon.textContent = '☀️';
+                    label.textContent = '日间';
+                }
+                localStorage.setItem('theme', dark ? 'dark' : 'light');
+                isDark = dark;
+            }
+
+            applyTheme(isDark);
+
+            toggleBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                applyTheme(!isDark);
+            });
+
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+                if (!localStorage.getItem('theme')) {
+                    applyTheme(e.matches);
+                }
+            });
+        })();
+    </script>
+
+    <!-- 
+      【快速修改指引】
+      1. 基础信息：修改 .profile-header 内姓名 / .univ / .profile-bio
+      2. 联系方式：在 .contact-inline 内增删 .contact-item
+      3. 荣誉成就：在 .achievement-grid 内增删 .achievement-item
+      4. 证书图片：替换 .cert-card 内 img 的 src 和 alt；新增复制整个 .cert-card
+         占位卡片使用类 .cert-placeholder，已适配深浅色
+      5. 技能进度：复制 .skill-item 修改 label、进度条 width、skill-status
+      6. 项目成果：在 .project-grid 内添加 .project-card 或 .empty-card
+      7. 昼夜切换：自动保存偏好，无需额外配置
+      所有图片已启用懒加载 (loading="lazy") 和异步解码 (decoding="async")
+    -->
+
+</body>
+</html>
